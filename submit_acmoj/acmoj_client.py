@@ -59,6 +59,12 @@ class ACMOJClient:
             if response.status_code == 204:
                 return {"status": "success", "message": "Operation successful"}
 
+            # Check for bad request before raising exception
+            if response.status_code == 400:
+                print(f"Bad Request - Response text: {response.text}")
+                print(f"Request data: {data}")
+                return None
+
             response.raise_for_status()
             
             if response.content:
@@ -70,6 +76,8 @@ class ACMOJClient:
             print(f"API Request failed: {e}")
             if 'response' in locals() and response:
                 print(f"Response text: {response.text}")
+                print(f"Response status code: {response.status_code}")
+                print(f"Response headers: {response.headers}")
             return None
 
     def _save_submission_id(self, submission_id):
